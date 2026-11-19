@@ -70,15 +70,15 @@
   }
 
   /* ---------- Zahlen ---------- */
+  /* Zahlen auf hellem Grund: goldener Strich oben als Akzent, Zahl in Marine */
   .stats {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
-    background: rgb(255 255 255 / .12); border-radius: var(--radius); overflow: hidden;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;
     margin-top: 2.5rem;
     @media (max-width: 960px) { grid-template-columns: repeat(2, 1fr); }
   }
-  .stats div { background: var(--navy); padding: 1.5rem 1.25rem; }
-  .stats b { display: block; font: 800 2.4rem/1 var(--font-head); color: var(--gold); letter-spacing: -.03em; }
-  .stats span { font-size: .95rem; color: #b9c6d8; }
+  .stats div { border-top: 3px solid var(--gold); padding-top: 1rem; }
+  .stats b { display: block; font: 800 clamp(2.2rem, 4vw, 3rem)/1 var(--font-head); color: var(--navy-text); letter-spacing: -.03em; margin-bottom: .35rem; }
+  .stats span { display: block; font-size: .95rem; line-height: 1.35; color: var(--muted); }
 
   /* ---------- Gau-Kacheln ---------- */
   .gau-tile {
@@ -88,9 +88,18 @@
   }
   .gau-tile:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgb(12 40 71 / .12); }
   .gau-tile h3 { margin: 0; }
-  .gau-tile div { padding: 1.1rem 1.25rem 1.3rem; }
-  .gau-tile p { margin: .3rem 0 0; color: var(--muted); font-size: 1rem; }
-  .flag { aspect-ratio: 3 / 2; width: 100%; object-fit: contain; background: var(--sand-2); }
+  .gau-tile div { padding: 1.1rem 1.25rem 1.3rem; display: flex; flex-direction: column; flex: 1; }
+  .gau-tile p { margin: .3rem 0 1rem; color: var(--muted); font-size: 1rem; }
+  /* Alle Fahnen gleich gerahmt – auch der Weserland-Wimpel mit anderem Seitenverhältnis */
+  .flag {
+    aspect-ratio: 3 / 2; width: 100%; object-fit: contain; background: var(--sand-2);
+    padding: 1.1rem; filter: drop-shadow(0 2px 4px rgb(12 40 71 / .18));
+  }
+  .gau-mehr {
+    margin-top: auto; font: 600 .95rem/1.2 var(--font-head); color: var(--blue);
+    &::after { content: "→"; display: inline-block; margin-left: .35em; transition: transform .2s ease; }
+  }
+  .gau-tile:hover .gau-mehr::after { transform: translateX(4px); }
 
   /* ---------- Bildband „Bundeslager“ mit Drohnenflug ---------- */
   .band {

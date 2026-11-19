@@ -184,6 +184,7 @@
     font: 600 1rem/1.2 var(--font-head); color: var(--ink); text-decoration: none;
     @media (max-width: 720px) { padding: .45rem .28rem; font-size: clamp(.74rem, 3.25vw, .92rem); white-space: nowrap; }
     @media (max-width: 520px) { text-align: center; font-size: clamp(.85rem, 3.9vw, .95rem); }
+    @media (max-width: 720px) { min-height: 44px; display: flex; align-items: center; justify-content: center; }
   }
   .nav a:hover { background: var(--sand); }
 
@@ -245,6 +246,7 @@
   .subnav a {
     padding: .5rem 1rem; border-radius: 999px; border: 1px solid var(--line);
     font: 600 .95rem/1 var(--font-head); color: var(--ink); text-decoration: none; background: var(--paper);
+    @media (max-width: 720px) { display: inline-flex; align-items: center; min-height: 44px; }
   }
   .subnav a[aria-current="page"] { background: var(--blue-surface); border-color: var(--blue-surface); color: #fff; }
 
@@ -260,6 +262,7 @@
   .dike path { fill: var(--sand); }
   .dike .dike-welle { opacity: .45; }
   .dike--navy path { fill: var(--navy); }
+  .dike--paper path { fill: var(--paper); }
 
   /* ---------- Sektionen und Raster ---------- */
   .section { padding-block: clamp(3.5rem, 8vw, 6rem); }
@@ -297,6 +300,13 @@
     padding: 1.5rem;
   }
   .card p:last-child { margin-bottom: 0; }
+  /* Karte mit Strich-Icon oben (SVG im HTML, aria-hidden) */
+  .card-icon {
+    width: 3.25rem; height: 3.25rem; padding: .6rem; margin-bottom: 1rem; border-radius: 12px;
+    background: var(--gold-soft); fill: none; stroke: var(--navy); stroke-width: 1.6;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  :root[data-farbschema="dunkel"] .card-icon { background: rgb(242 181 28 / .14); stroke: var(--gold); }
   .card .num {
     font: 800 .85rem/1 var(--font-head); color: var(--blue);
     display: inline-block; margin-bottom: 1rem; letter-spacing: .1em;
@@ -410,8 +420,8 @@
   /* ---------- Footer ---------- */
   .site-footer { background: #071a30; color: #b9c6d8; font-size: 1rem; border-top: 4px solid var(--gold); }
   .footer-grid {
-    display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem;
-    padding-block: 2.5rem 2rem;
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; align-items: start;
+    padding-block: 3rem 2.5rem;
     @media (max-width: 960px) {
       grid-template-columns: 1fr 1fr;
       & > :first-child { grid-column: 1 / -1; }
@@ -419,12 +429,13 @@
     @media (max-width: 460px) { grid-template-columns: 1fr; }
   }
   .site-footer h2 { font-size: 1rem; letter-spacing: .1em; text-transform: uppercase; color: #fff; margin-bottom: .8rem; }
-  .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+  .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
+  .site-footer li a { display: inline-block; padding-block: .3rem; }
   .site-footer a { color: #e6edf6; text-decoration: none; }
   .site-footer a:hover { color: var(--gold); text-decoration: underline; }
   .site-footer p a { text-decoration: underline; }
-  .footer-cpd { display: flex; gap: 1rem; align-items: center; }
-  .footer-cpd img { width: 84px; border-radius: 4px; }
+  .footer-cpd { display: flex; gap: 1rem; align-items: flex-start; }
+  .footer-cpd img { width: 84px; border-radius: 4px; margin-top: .3rem; }
   .footer-bottom {
     border-top: 1px solid rgb(255 255 255 / .12); padding-block: 1.2rem;
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; font-size: .92rem;

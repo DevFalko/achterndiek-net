@@ -44,7 +44,7 @@
     flex: none;
     font: 600 .95rem/1 var(--font-head); padding: .6rem .95rem; border-radius: 999px;
     border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer;
-    @media (max-width: 720px) { padding: .5rem .55rem; font-size: .85rem; }
+    @media (max-width: 720px) { padding: .5rem .55rem; font-size: .85rem; min-height: 44px; }
   }
   .chip[aria-pressed="true"] { background: var(--btn-bg); border-color: var(--btn-bg); color: #fff; }
 
