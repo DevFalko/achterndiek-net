@@ -87,6 +87,7 @@
     overflow: hidden; transition: transform .2s ease, box-shadow .2s ease;
   }
   .gau-tile:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgb(12 40 71 / .12); }
+  .gau-tile:active { transform: translateY(-1px); }
   .gau-tile h3 { margin: 0; }
   .gau-tile div { padding: 1.1rem 1.25rem 1.3rem; display: flex; flex-direction: column; flex: 1; }
   .gau-tile p { margin: .3rem 0 1rem; color: var(--muted); font-size: 1rem; }
